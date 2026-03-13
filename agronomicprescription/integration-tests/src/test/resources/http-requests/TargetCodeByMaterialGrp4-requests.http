@@ -1,0 +1,57 @@
+GET http://localhost:8080/api/odata/v2/agronomicPrescription/targetCodeByMaterialGrp4 HTTP/1.1
+
+GET http://localhost:8080/api/odata/v2/agronomicPrescription/targetCodeByMaterialGrp4(3L) HTTP/1.1
+
+POST http://localhost:8080/api/odata/v2/agronomicPrescription/targetCodeByMaterialGrp4 HTTP/1.1
+Content-Type: application/xml
+data(
+
+<entry xmlns="http://www.w3.org/2005/Atom" 
+xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" 
+xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" 
+xml:base="http://localhost:8080/api/odata/v2/agronomicPrescription/">
+    <content type="application/xml">
+        <m:properties>
+            <d:trgtCode>aa</d:trgtCode>
+            <d:mvGr4>mod</d:mvGr4>
+            <d:desc4>Mancha-De-Alternaria|Alternaria Spp.</d:desc4>
+            <d:erDat>2019-10-10</d:erDat>
+            <d:erNam>DSD</d:erNam>
+            <d:upDat>2001-01-01</d:upDat>
+            <d:updName></d:updName>
+            <d:manual></d:manual>
+            <d:validFrom>2019-10-10</d:validFrom>
+            <d:validTo>9999-12-31</d:validTo>
+        </m:properties>
+    </content>
+</entry>
+
+)
+
+PUT http://localhost:8080/api/odata/v2/agronomicPrescription/targetCodeByMaterialGrp4(5L) HTTP/1.1
+Content-Type: application/xml
+data(
+
+<entry xmlns="http://www.w3.org/2005/Atom" 
+xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" 
+xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" 
+xml:base="http://localhost:8080/api/odata/v2/agronomicPrescription/">
+    <content type="application/xml">
+        <m:properties>
+            <d:trgtCode>aa</d:trgtCode>
+            <d:mvGr4>mod</d:mvGr4>
+            <d:desc4>UPDATE</d:desc4>
+            <d:erDat>2019-10-10</d:erDat>
+            <d:erNam>DSD</d:erNam>
+            <d:upDat>2001-01-01</d:upDat>
+            <d:updName></d:updName>
+            <d:manual></d:manual>
+            <d:validFrom>2019-10-10</d:validFrom>
+            <d:validTo>2222-12-31</d:validTo>
+        </m:properties>
+    </content>
+</entry>
+
+)
+
+DELETE http://localhost:8080/api/odata/v2/agronomicPrescription/targetCodeByMaterialGrp4(3L) HTTP/1.1

@@ -1,0 +1,57 @@
+GET http://localhost:8080/api/odata/v2/agronomicPrescription/cropCodeByMaterialGrp3 HTTP/1.1
+
+GET http://localhost:8080/api/odata/v2/agronomicPrescription/cropCodeByMaterialGrp3(2L) HTTP/1.1
+
+POST http://localhost:8080/api/odata/v2/agronomicPrescription/cropCodeByMaterialGrp3 HTTP/1.1
+Content-Type: application/xml
+data(
+
+<entry xmlns="http://www.w3.org/2005/Atom" 
+xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" 
+xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" 
+xml:base="http://localhost:8080/api/odata/v2/agronomicPrescription/">
+    <content type="application/xml">
+        <m:properties>
+            <d:crpCode>NEW</d:crpCode>
+            <d:mvGr3>M4E</d:mvGr3>
+            <d:desc3>Hortaliças (Mandioquinha-salsa)</d:desc3>
+            <d:erDat>2019-10-10</d:erDat>
+            <d:erNam>GBNWE</d:erNam>
+            <d:upDat>2001-01-01</d:upDat>
+            <d:updName></d:updName>
+            <d:manual m:null="true" />
+            <d:validFrom>2025-10-10</d:validFrom>
+            <d:validTo>9999-12-31</d:validTo>
+        </m:properties>
+    </content>
+</entry>
+
+)
+
+PUT http://localhost:8080/api/odata/v2/agronomicPrescription/cropCodeByMaterialGrp3(5L) HTTP/1.1
+Content-Type: application/xml
+data(
+
+<entry xmlns="http://www.w3.org/2005/Atom" 
+xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" 
+xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" 
+xml:base="http://localhost:8080/api/odata/v2/agronomicPrescription/">
+    <content type="application/xml">
+        <m:properties>
+            <d:crpCode>UPDA</d:crpCode>
+            <d:mvGr3>M4E</d:mvGr3>
+            <d:desc3>Updated desc3</d:desc3>
+            <d:erDat>2019-10-10</d:erDat>
+            <d:erNam>GBNWE</d:erNam>
+            <d:upDat>2001-01-01</d:upDat>
+            <d:updName></d:updName>
+            <d:manual m:null="true" />
+            <d:validFrom>2025-10-10</d:validFrom>
+            <d:validTo>9999-12-31</d:validTo>
+        </m:properties>
+    </content>
+</entry>
+
+)
+
+DELETE http://localhost:8080/api/odata/v2/agronomicPrescription/cropCodeByMaterialGrp3(3L) HTTP/1.1

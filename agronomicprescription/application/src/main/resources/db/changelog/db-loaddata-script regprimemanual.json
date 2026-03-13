@@ -1,0 +1,84 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "load data",
+                "author": "Maciej Dluzen",
+                "runAlways": true,
+                "changes": [
+                    {
+                        "delete": {
+                            "tableName": "regprime_manual_data"
+                        }
+                    },
+                    {
+                        "loadData": {
+                            "encoding": "UTF-8",
+                            "file": "db/data/regprime-manualdata.csv",
+                            "separator": ";",
+                            "tableName": "regprime_manual_data",
+                            "usePreparedStatements": false,
+                            "columns": [
+                                {
+                                    "column": {
+                                        "header": "reguvp",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "regnum",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "crpcode",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "crpname",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "trgtcode",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "trgtname",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "third_party",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "erdat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "regnum_org",
+                                        "type": "STRING"
+                                    }
+                                }
+                            ]
+                        }
+                    }             
+                         
+                ]
+            }
+        }
+    ]
+}

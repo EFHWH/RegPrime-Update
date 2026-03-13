@@ -1,0 +1,60 @@
+spring:
+    profiles:
+        active: cloud, secure, scheduled
+    datasource:
+        initialization-mode: always
+        hikari:
+           connection-timeout: 100000
+    jpa:
+        properties:
+            hibernate:
+                generate_statistics: true 
+                jdbc:
+                    batch_size: 5000
+                order_inserts: true 
+    liquibase:
+        enabled: true
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,liquibase,scheduledtasks,loggers 
+    endpoint:
+        health:
+            show-details: WHEN_AUTHORIZED
+visitor:
+    entities:
+            {regPrimeData : "* from regprime_data re ",
+            regPrimeManualData : "* from regprime_manual_data rem ",
+            targetCodeByMaterialGrp4 : "* from regprime_target_code_by_material_grp4 t ",
+            numberbyMaterials : "* from regprime_number_by_material n ",
+            materialGrp3Grp4 : "* from regprime_material_code_by_material_grp3_grp4 f ",
+            cropCodeByMaterialGrp3 : "* from regprime_crop_code_by_material_grp3 c "}      
+    operators:
+            {AND: "and",
+            OR: "or",
+            EQ: "=",
+            NE: "<>" ,
+            LT: "<" ,
+            LE: "<=" ,
+            GT: ">" , 
+            GE: ">=" ,
+            ADD: "add" ,
+            SUB: "sub" ,
+            MUL: "mul" ,
+            DIV: "div" ,
+            MODULO: "mod",
+            SUBSTRINGOF: "LIKE",
+            STARTSWITH: "LIKE",
+            ENDSWITH: "LIKE",
+            }
+
+    properties: 
+        {   }   
+    formatprops: 
+         {
+            validFrom : "valid_from",
+            validTo: "valid_to",
+            regnumOrg: "regnum_org",
+            thirdParty: "third_party"
+         }        

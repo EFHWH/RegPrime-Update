@@ -1,0 +1,21 @@
+{
+    "databaseChangeLog": [
+         {
+            "changeSet": {
+                "id": "regprime manual sequence",
+                "author": "Hari Kumar Gurudu",
+                "changes": [
+                    {
+                        "createSequence": {
+                            "sequenceName": "regseq",
+                            "incrementBy": 100,
+                            "startValue": 1,
+                            "minValue": 1,
+                            "cache": 125
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

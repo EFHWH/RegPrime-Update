@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" Version="1.0">
+    <edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="3.0" m:MaxDataServiceVersion="3.0">
+        <Schema Namespace="com.bayer.cp.agronomicprescription" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="RegPrimeData">
+                <Key>
+                    <PropertyRef Name="id" />
+                </Key>
+                <Property Name="id" Type="Edm.Int64" />
+                <Property Name="regUvp" Type="Edm.String" />
+                <Property Name="regNum" Type="Edm.String" />
+                <Property Name="crpCode" Type="Edm.String" />
+                <Property Name="crpName" Type="Edm.String" />
+                <Property Name="trgtCode" Type="Edm.String" />
+                <Property Name="trgtName" Type="Edm.String" />
+                <Property Name="thirdParty" Type="Edm.String" />
+                <Property Name="erDat" Type="Edm.String" />
+                <Property Name="regnumOrg" Type="Edm.String" />
+                <Property Name="removed" Type="Edm.Boolean" />
+            </EntityType>
+
+            <EntityType Name="RegPrimeManualData">
+                <Key>
+                    <PropertyRef Name="id" />
+                </Key>
+                <Property Name="id" Type="Edm.Int64" />
+                <Property Name="regUvp" Type="Edm.String" Nullable="false" />
+                <Property Name="regNum" Type="Edm.String" Nullable="false" />
+                <Property Name="crpCode" Type="Edm.String" Nullable="false" />
+                <Property Name="crpName" Type="Edm.String" />
+                <Property Name="trgtCode" Type="Edm.String" Nullable="false" />
+                <Property Name="trgtName" Type="Edm.String" />
+                <Property Name="thirdParty" Type="Edm.String" />
+                <Property Name="erDat" Type="Edm.String" />
+                <Property Name="regnumOrg" Type="Edm.String" />
+                <Property Name="removed" Type="Edm.Boolean" />
+            </EntityType>
+
+            <EntityType Name="MaterialCodeByMaterialGrp3Grp4">
+                <Key>
+                    <PropertyRef Name="id" />
+                </Key>
+                <Property Name="id" Type="Edm.Int64" />
+                <Property Name="matNr" Type="Edm.String" />
+                <Property Name="matNrNoLeadZeros" Type="Edm.String" />
+                <Property Name="makTx" Type="Edm.String" />
+                <Property Name="mvGr3" Type="Edm.String" />
+                <Property Name="desc3" Type="Edm.String" />
+                <Property Name="mvGr4" Type="Edm.String" />
+                <Property Name="desc4" Type="Edm.String" />
+                <Property Name="erDat" Type="Edm.String" />
+                <Property Name="erNam" Type="Edm.String" />
+                <Property Name="upDat" Type="Edm.String" />
+                <Property Name="updName" Type="Edm.String" />
+                <Property Name="manual" Type="Edm.String" />
+                <Property Name="validFrom" Type="Edm.String" />
+                <Property Name="validTo" Type="Edm.String" />
+                <!--- removed == true will give historic data and removed = false will give latest data -->
+                <Property Name="removed" Type="Edm.Boolean" />
+            </EntityType>
+
+            <EntityType Name="NumberByMaterial">
+                <Key>
+                    <PropertyRef Name="id" />
+                </Key>
+                <Property Name="id" Type="Edm.Int64" />
+                <Property Name="regUvp" Type="Edm.String" />
+                <Property Name="regNum" Type="Edm.String" />
+                <Property Name="matNr" Type="Edm.String" />
+                <Property Name="matNrNoLeadZeros" Type="Edm.String" />
+                <Property Name="makTx" Type="Edm.String" />
+                <Property Name="erDat" Type="Edm.String" />
+                <Property Name="validFrom" Type="Edm.String" />
+                <Property Name="validTo" Type="Edm.String" />
+                <Property Name="upDat" Type="Edm.String" />
+                <Property Name="updName" Type="Edm.String" />
+                <Property Name="removed" Type="Edm.Boolean" />
+            </EntityType>
+
+            <EntityType Name="CropCodeByMaterialGrp3">
+                <Key>
+                    <PropertyRef Name="id" />
+                </Key>
+                <Property Name="id" Type="Edm.Int64" />
+                <Property Name="crpCode" Type="Edm.String" />
+                <Property Name="mvGr3" Type="Edm.String" />
+                <Property Name="desc3" Type="Edm.String" />
+                <Property Name="erDat" Type="Edm.String" />
+                <Property Name="erNam" Type="Edm.String" />
+                <Property Name="upDat" Type="Edm.String" />
+                <Property Name="updName" Type="Edm.String" />
+                <Property Name="manual" Type="Edm.String" />
+                <Property Name="validFrom" Type="Edm.String" />
+                <Property Name="validTo" Type="Edm.String" />
+                <Property Name="removed" Type="Edm.Boolean" />
+            </EntityType>
+
+            <EntityType Name="TargetCodeByMaterialGrp4">
+                <Key>
+                    <PropertyRef Name="id" />
+                </Key>
+                <Property Name="id" Type="Edm.Int64" />
+                <Property Name="trgtCode" Type="Edm.String" />
+                <Property Name="mvGr4" Type="Edm.String" />
+                <Property Name="desc4" Type="Edm.String" />
+                <Property Name="erDat" Type="Edm.String" />
+                <Property Name="erNam" Type="Edm.String" />
+                <Property Name="upDat" Type="Edm.String" />
+                <Property Name="updName" Type="Edm.String" />
+                <Property Name="manual" Type="Edm.String" />
+                <Property Name="validFrom" Type="Edm.String" />
+                <Property Name="validTo" Type="Edm.String" />
+                <Property Name="removed" Type="Edm.Boolean" />
+            </EntityType>
+
+            <EntityType Name="MaterialNumAndDesc">
+                <Key>
+                    <PropertyRef Name="matNr" />
+                </Key>
+                <Property Name="matNr" Type="Edm.String" />
+                <Property Name="makTx" Type="Edm.String" />
+            </EntityType>
+
+            <EntityType Name="MaterialGrp3CodeToDesc">
+                <Key>
+                    <PropertyRef Name="mvGr3" />
+                </Key>
+                <Property Name="mvGr3" Type="Edm.String" />
+                <Property Name="desc3En" Type="Edm.String" />
+                <Property Name="desc3En_upper" Type="Edm.String" />
+                <Property Name="desc3Pt" Type="Edm.String" />
+                <Property Name="desc3Pt_upper" Type="Edm.String" />
+            </EntityType>
+
+            <EntityType Name="MaterialGrp4CodeToDesc">
+                <Key>
+                    <PropertyRef Name="mvGr4" />
+                </Key>
+                <Property Name="mvGr4" Type="Edm.String" />
+                <Property Name="desc4En" Type="Edm.String" />
+                <Property Name="desc4En_upper" Type="Edm.String" />
+                <Property Name="desc4Pt" Type="Edm.String" />
+                <Property Name="desc4Pt_upper" Type="Edm.String" />
+            </EntityType>
+
+            <EntityType Name="UploadExcel">
+                <Key>
+                    <PropertyRef Name="entityName" />
+                </Key>
+                <Property Name="payload" Type="Edm.String" />
+                <Property Name="entityName" Type="Edm.String" />
+            </EntityType>
+
+            <ComplexType Name="AccessRightsResult">
+                <Property Name="hasChangeAccess" Type="Edm.Boolean"/>
+                <Property Name="hasUploadAccess" Type="Edm.Boolean"/>
+            </ComplexType> 
+
+            <EntityContainer Name="container" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="materialGrp3Grp4" EntityType="com.bayer.cp.agronomicprescription.MaterialCodeByMaterialGrp3Grp4" />
+                <EntitySet Name="numberbyMaterials" EntityType="com.bayer.cp.agronomicprescription.NumberByMaterial" />
+                <EntitySet Name="cropCodeByMaterialGrp3" EntityType="com.bayer.cp.agronomicprescription.CropCodeByMaterialGrp3" />
+                <EntitySet Name="targetCodeByMaterialGrp4" EntityType="com.bayer.cp.agronomicprescription.TargetCodeByMaterialGrp4" />
+                <EntitySet Name="regPrimeData" EntityType="com.bayer.cp.agronomicprescription.RegPrimeData" />
+                <EntitySet Name="regPrimeManualData" EntityType="com.bayer.cp.agronomicprescription.RegPrimeManualData" />
+                <EntitySet Name="getMaterialDesc" EntityType="com.bayer.cp.agronomicprescription.MaterialNumAndDesc" />
+                <EntitySet Name="getGrp3MaterialDesc" EntityType="com.bayer.cp.agronomicprescription.MaterialGrp3CodeToDesc" />
+                <EntitySet Name="getGrp4MaterialDesc" EntityType="com.bayer.cp.agronomicprescription.MaterialGrp4CodeToDesc" />
+                <EntitySet Name="uploadExcel" EntityType="com.bayer.cp.agronomicprescription.UploadExcel" />
+                <FunctionImport Name="getAccessSetting" ReturnType="com.bayer.cp.agronomicprescription.AccessRightsResult" m:HttpMethod="GET">
+                </FunctionImport>
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

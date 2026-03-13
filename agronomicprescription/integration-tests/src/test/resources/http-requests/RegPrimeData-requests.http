@@ -1,0 +1,3 @@
+GET http://localhost:8080/api/odata/v2/agronomicPrescription/regPrimeData HTTP/1.1
+
+GET http://localhost:8080/api/odata/v2/agronomicPrescription/regPrimeData(3L) HTTP/1.1

@@ -1,0 +1,423 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "load data",
+                "author": "Maciej Dluzen",
+                "runAlways": true,
+                "changes": [
+                    {
+                        "delete": {
+                            "tableName": "regprime_number_by_material"
+                        }
+                    },
+                    {
+                        "delete": {
+                            "tableName": "regprime_crop_code_by_material_grp3"
+                        }
+                    },
+                    {
+                        "delete": {
+                            "tableName": "regprime_target_code_by_material_grp4"
+                        }
+                    },
+                    {
+                        "delete": {
+                            "tableName": "regprime_material_code_by_material_grp3_grp4"
+                        }
+                    },
+                    {
+                        "loadData": {
+                            "encoding": "UTF-8",
+                            "file": "db/data/regprime-masterdata.csv",
+                            "separator": ";",
+                            "tableName": "regprime_data",
+                            "usePreparedStatements": false,
+                            "columns": [
+                                {
+                                    "column": {
+                                        "header": "reguvp",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "regnum",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "crpcode",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "crpname",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "trgtcode",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "trgtname",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "third_party",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "erdat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "regnum_org",
+                                        "type": "STRING"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "loadData": {
+                            "encoding": "UTF-8",
+                            "file": "db/data/cropcode-masterdata.csv",
+                            "separator": ";",
+                            "tableName": "regprime_crop_code_by_material_grp3",
+                            "usePreparedStatements": false,
+                            "columns": [
+                                {
+                                    "column": {
+                                        "header": "crpcode",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "mvgr3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "desc3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "erdat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "ernam",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "updat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "upnam",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_from",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_to",
+                                        "type": "STRING"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "loadData": {
+                            "encoding": "UTF-8",
+                            "file": "db/data/numbymat-masterdata.csv",
+                            "separator": ";",
+                            "tableName": "regprime_number_by_material",
+                            "usePreparedStatements": false,
+                            "columns": [
+                                {
+                                    "column": {
+                                        "header": "regnum",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "reguvp",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "matnr",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "maktx",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "erdat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_from",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_to",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "updat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "upnam",
+                                        "type": "STRING"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "loadData": {
+                            "encoding": "UTF-8",
+                            "file": "db/data/targetcode-masterdata.csv",
+                            "separator": ";",
+                            "tableName": "regprime_target_code_by_material_grp4",
+                            "usePreparedStatements": false,
+                            "columns": [
+                                {
+                                    "column": {
+                                        "header": "trgtcode",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "mvgr3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "desc3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "erdat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "ernam",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "updat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "upnam",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_from",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_to",
+                                        "type": "STRING"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "loadData": {
+                            "encoding": "UTF-8",
+                            "file": "db/data/mappingtable-masterdata.csv",
+                            "separator": ";",
+                            "tableName": "regprime_material_code_by_material_grp3_grp4",
+                            "usePreparedStatements": false,
+                            "columns": [
+                                {
+                                    "column": {
+                                        "header": "matnr",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "maktx",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "mvgr3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "desc3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "mvgr4",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "desc4",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "erdat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "ernam",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "updat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "updname",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_from",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_to",
+                                        "type": "STRING"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "loadData": {
+                            "encoding": "UTF-8",
+                            "file": "db/data/mappingtablestaging-masterdata.csv",
+                            "separator": ";",
+                            "tableName": "regprime_material_code_by_material_grp3_grp4_staging",
+                            "usePreparedStatements": false,
+                            "columns": [
+                                {
+                                    "column": {
+                                        "header": "matnr",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "maktx",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "mvgr3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "desc3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "mvgr4",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "desc4",
+                                        "type": "STRING"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

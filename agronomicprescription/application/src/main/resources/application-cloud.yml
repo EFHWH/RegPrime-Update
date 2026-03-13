@@ -1,0 +1,19 @@
+spring:
+    config:
+        activate:
+            on-profile: cloud
+    jpa:
+        database-platform: org.hibernate.dialect.PostgreSQL95Dialect
+        hibernate:
+            ddl-auto: none
+        show-sql: false
+    liquibase:
+        change-log: classpath:/db/db-changelog-master-cloud-prod.xml
+        enabled: true
+agronomicprescription:
+     mock:
+        s4: false    
+        regprime: false
+management:
+  cloudfoundry:
+    enabled: true

@@ -1,0 +1,63 @@
+
+PUT http://localhost:8080/api/odata/v2/agronomicprescription/materialGrp3Grp4(25565L) HTTP/1.1
+Content-Type: application/xml
+
+<entry xmlns="http://www.w3.org/2005/Atom" 
+xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" 
+xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" 
+xml:base="http://localhost:8080/api/odata/v2/agronomicprescription/">
+    <content type="application/xml">
+        <m:properties>
+             <d:id>2</d:id>
+            <d:matNr>878417</d:matNr>
+            <d:makTx>UPDATE TEST</d:makTx>
+            <d:mvGr3>M1J</d:mvGr3>
+            <d:desc3>Café (Arábica)</d:desc3>
+            <d:mvGr4>MMW</d:mvGr4>
+            <d:desc4>description UPDATE</d:desc4>
+            <d:erDat></d:erDat>
+            <d:erNam></d:erNam>
+            <d:upDat></d:upDat>
+            <d:updName></d:updName>
+            <d:manual></d:manual>
+            <d:validFrom></d:validFrom>
+            <d:validTo></d:validTo>
+        </m:properties>
+    </content>
+</entry>
+
+GET http://localhost:8080/api/odata/v2/agronomicprescription/materialGrp3Grp4(2L) HTTP/1.1
+
+GET http://localhost:8080/api/odata/v2/agronomicprescription/materialGrp3Grp4 HTTP/1.1
+
+
+POST http://localhost:8080/api/odata/v2/agronomicprescription/materialGrp3Grp4 HTTP/1.1
+Content-Type: application/xml
+
+<entry xmlns="http://www.w3.org/2005/Atom" 
+xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" 
+xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" 
+xml:base="http://localhost:8080/api/odata/v2/agronomicprescription/">
+    <content type="application/xml">
+        <m:properties>
+            <d:matNr>6666666666666</d:matNr>
+            <d:makTx>TEST TEST</d:makTx>
+            <d:mvGr3>M1J</d:mvGr3>
+            <d:desc3>Café (Arábica)</d:desc3>
+            <d:mvGr4>MMW</d:mvGr4>
+            <d:desc4>description</d:desc4>
+            <d:erDat></d:erDat>
+            <d:erNam></d:erNam>
+            <d:upDat></d:upDat>
+            <d:updName></d:updName>
+            <d:manual></d:manual>
+            <d:validFrom></d:validFrom>
+            <d:validTo></d:validTo>
+        </m:properties>
+    </content>
+</entry>
+
+
+
+
+DELETE http://localhost:8080/api/odata/v2/agronomicprescription/materialGrp3Grp4(5L) HTTP/1.1

@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm" Version="4.0">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI" />
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001" Alias="SAP__self">
+            <EntityType Name="Material_oldType">
+                <Key>
+                    <PropertyRef Name="reguvp" />
+                </Key>
+                <Property Name="reguvp" Type="Edm.String" Nullable="false" MaxLength="8" />
+                <Property Name="regnum" Type="Edm.String" Nullable="false" MaxLength="30" />
+                <Property Name="matnr" Type="Edm.String" Nullable="false" MaxLength="18" />
+                <Property Name="maktx" Type="Edm.String" Nullable="false" MaxLength="40" />
+            </EntityType>
+            <EntityType Name="MatGroup4Type">
+                <Key>
+                    <PropertyRef Name="mvgr4" />
+                </Key>
+                <Property Name="mvgr4" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="text_pt" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="text_en" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="text_PT_upper" Type="Edm.String" Nullable="false" MaxLength="29" />
+                <Property Name="text_en_upper" Type="Edm.String" Nullable="false" MaxLength="29" />
+                <Property Name="text" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="textupper" Type="Edm.String" Nullable="false" MaxLength="40" />
+            </EntityType>
+            <EntityType Name="MatGroup3_oldType">
+                <Key>
+                    <PropertyRef Name="mvgr3" />
+                </Key>
+                <Property Name="mvgr3" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="text" Type="Edm.String" Nullable="false" MaxLength="40" />
+            </EntityType>
+            <EntityType Name="MaterialType">
+                <Key>
+                    <PropertyRef Name="reguvp" />
+                    <PropertyRef Name="regnum" />
+                    <PropertyRef Name="matnr" />
+                    <PropertyRef Name="maktx" />
+                </Key>
+                <Property Name="reguvp" Type="Edm.String" Nullable="false" MaxLength="8" />
+                <Property Name="regnum" Type="Edm.String" Nullable="false" MaxLength="30" />
+                <Property Name="matnr" Type="Edm.String" Nullable="false" MaxLength="18" />
+                <Property Name="maktx" Type="Edm.String" Nullable="false" MaxLength="40" />
+            </EntityType>
+            <EntityType Name="UserIdType">
+                <Key>
+                    <PropertyRef Name="user_reg" />
+                </Key>
+                <Property Name="user_reg" Type="Edm.String" Nullable="false" MaxLength="12" />
+            </EntityType>
+            <EntityType Name="MatGroup4_oldType">
+                <Key>
+                    <PropertyRef Name="mvgr4" />
+                </Key>
+                <Property Name="mvgr4" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="text" Type="Edm.String" Nullable="false" MaxLength="40" />
+            </EntityType>
+            <EntityType Name="RegprimeType">
+                <Key>
+                    <PropertyRef Name="Matnr" />
+                </Key>
+                <Property Name="Matnr" Type="Edm.String" Nullable="false" MaxLength="18" />
+                <Property Name="MVGR3" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="MVGR4" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="MAKTX" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="DESC3" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="DESC4" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="ERDAT" Type="Edm.Date" />
+                <Property Name="ERNAM" Type="Edm.String" Nullable="false" MaxLength="12" />
+                <Property Name="UPDAT" Type="Edm.Date" />
+                <Property Name="UPDNAME" Type="Edm.String" Nullable="false" MaxLength="12" />
+                <Property Name="VALID_FROM" Type="Edm.Date" />
+                <Property Name="VALID_TO" Type="Edm.Date" />
+                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.SAP__Message)" Nullable="false" />
+            </EntityType>
+            <EntityType Name="MatGroup3Type">
+                <Key>
+                    <PropertyRef Name="mvgr3" />
+                </Key>
+                <Property Name="mvgr3" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="text_pt" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="text_en" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="text_PT_upper" Type="Edm.String" Nullable="false" MaxLength="29" />
+                <Property Name="text_en_upper" Type="Edm.String" Nullable="false" MaxLength="29" />
+                <Property Name="text" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="textupper" Type="Edm.String" Nullable="false" MaxLength="40" />
+            </EntityType>
+            <ComplexType Name="xBAY0xO2C_AGRON_STR">
+                <Property Name="MATNR" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="MVGR3" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="MVGR4" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="MAKTX" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="DESC3" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="DESC4" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="ERDAT" Type="Edm.Date" Nullable="false" />
+                <Property Name="ERNAM" Type="Edm.String" Nullable="false" MaxLength="12" />
+                <Property Name="UPDAT" Type="Edm.Date" Nullable="false" />
+                <Property Name="UPDNAME" Type="Edm.String" Nullable="false" MaxLength="12" />
+                <Property Name="VALID_FROM" Type="Edm.Date" Nullable="false" />
+                <Property Name="VALID_TO" Type="Edm.Date" Nullable="false" />
+            </ComplexType>
+            <ComplexType Name="SAP__Message">
+                <Property Name="code" Type="Edm.String" Nullable="false" />
+                <Property Name="message" Type="Edm.String" Nullable="false" />
+                <Property Name="longtextUrl" Type="Edm.String" Nullable="true" />
+                <Property Name="numericSeverity" Type="Edm.Byte" Nullable="false" />
+                <Property Name="target" Type="Edm.String" Nullable="false" />
+                <Property Name="transition" Type="Edm.Boolean" Nullable="false" />
+            </ComplexType>
+            <Action Name="delete_records" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.RegprimeType" Nullable="false" />
+            </Action>
+            <Action Name="insert_records" IsBound="true">
+                <Parameter Name="_it" Type="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.RegprimeType" Nullable="false" />
+                <Parameter Name="MYSTRUC" Type="Collection(com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.xBAY0xO2C_AGRON_STR)" Nullable="false" />
+            </Action>
+            <EntityContainer Name="Container">
+                <EntitySet Name="Material" EntityType="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.MaterialType" />
+                <EntitySet Name="Material_old" EntityType="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.Material_oldType" />
+                <EntitySet Name="MatGroup3" EntityType="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.MatGroup3Type" />
+                <EntitySet Name="MatGroup3_old" EntityType="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.MatGroup3_oldType" />
+                <EntitySet Name="MatGroup4" EntityType="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.MatGroup4Type" />
+                <EntitySet Name="MatGroup4_old" EntityType="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.MatGroup4_oldType" />
+                <EntitySet Name="Regprime" EntityType="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.RegprimeType" />
+                <EntitySet Name="UserId" EntityType="com.sap.gateway.srvd.bay0.o2c_regprime_srv.v0001.UserIdType" />
+            </EntityContainer>
+            <Annotations Target="SAP__self.Material_oldType/reguvp">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="UVP" />
+            </Annotations>
+            <Annotations Target="SAP__self.Material_oldType/matnr">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Material" />
+                <Annotation Term="SAP__common.QuickInfo" String="Material Number" />
+            </Annotations>
+            <Annotations Target="SAP__self.Material_oldType">
+                <Annotation Term="SAP__common.Label" String="Custom entity for Material Number" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Material_old">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="reguvp" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="matnr" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4Type/mvgr4">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Material Group 4" />
+                <Annotation Term="SAP__common.Heading" String="MG 4" />
+                <Annotation Term="SAP__common.QuickInfo" String="Material group 4" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4Type/text_PT_upper">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Field name" />
+                <Annotation Term="SAP__common.QuickInfo" String="Text field" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4Type/text_en_upper">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Field name" />
+                <Annotation Term="SAP__common.QuickInfo" String="Text field" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4Type">
+                <Annotation Term="SAP__common.Label" String="Text exposure of MVGR4 for PT and EN" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/MatGroup4">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="mvgr4" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="text_PT_upper" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="text_en_upper" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3_oldType/mvgr3">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Material Group 3" />
+                <Annotation Term="SAP__common.Heading" String="MG 3" />
+                <Annotation Term="SAP__common.QuickInfo" String="Material group 3" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3_oldType">
+                <Annotation Term="SAP__common.Label" String="Custom entity for Material Group 3" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/MatGroup3_old">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="mvgr3" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialType">
+                <Annotation Term="SAP__common.Label" String="regprime: exposing reguvp, regnum, matnr, maktx," />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Material">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.UserIdType/user_reg">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="User Name" />
+                <Annotation Term="SAP__common.Heading" String="User" />
+            </Annotations>
+            <Annotations Target="SAP__self.UserIdType">
+                <Annotation Term="SAP__common.Label" String="User for Regprime service" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/UserId">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="user_reg" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4_oldType/mvgr4">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Material Group 4" />
+                <Annotation Term="SAP__common.Heading" String="MG 4" />
+                <Annotation Term="SAP__common.QuickInfo" String="Material group 4" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4_oldType">
+                <Annotation Term="SAP__common.Label" String="Custom entity for Material Group 4" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/MatGroup4_old">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="mvgr4" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/Matnr">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Material" />
+                <Annotation Term="SAP__common.QuickInfo" String="Material Number" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/MVGR3">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Material Group 3" />
+                <Annotation Term="SAP__common.Heading" String="MG 3" />
+                <Annotation Term="SAP__common.QuickInfo" String="Material group 3" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/MVGR4">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Material Group 4" />
+                <Annotation Term="SAP__common.Heading" String="MG 4" />
+                <Annotation Term="SAP__common.QuickInfo" String="Material group 4" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/ERNAM">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Created by" />
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Person who Created the Object" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/UPDNAME">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Changed by" />
+                <Annotation Term="SAP__common.QuickInfo" String="Name of person who changed object" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType">
+                <Annotation Term="SAP__common.Label" String="Projection View for Regprime" />
+                <Annotation Term="SAP__common.Messages" Path="SAP__Messages" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/Regprime">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Matnr" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="MVGR3" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="MVGR4" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="ERNAM" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="UPDNAME" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3Type/mvgr3">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Material Group 3" />
+                <Annotation Term="SAP__common.Heading" String="MG 3" />
+                <Annotation Term="SAP__common.QuickInfo" String="Material group 3" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3Type/text_PT_upper">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Field name" />
+                <Annotation Term="SAP__common.QuickInfo" String="Text field" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3Type/text_en_upper">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Field name" />
+                <Annotation Term="SAP__common.QuickInfo" String="Text field" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3Type">
+                <Annotation Term="SAP__common.Label" String="Text exposure of MVGR3 for PT and EN" />
+            </Annotations>
+            <Annotations Target="SAP__self.Container/MatGroup3">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="mvgr3" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="text_PT_upper" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="text_en_upper" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="None" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true" />
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Material_oldType/regnum">
+                <Annotation Term="SAP__common.Label" String="Register Number" />
+                <Annotation Term="SAP__common.Heading" String="Reg. No." />
+            </Annotations>
+            <Annotations Target="SAP__self.Material_oldType/maktx">
+                <Annotation Term="SAP__common.Label" String="Material Description" />
+                <Annotation Term="SAP__common.Heading" String="Material description" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4Type/text_pt">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4Type/text_en">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4Type/text">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3_oldType/text">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialType/reguvp">
+                <Annotation Term="SAP__common.Label" String="Characteristic Value" />
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialType/regnum">
+                <Annotation Term="SAP__common.Label" String="Characteristic Value" />
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialType/matnr">
+                <Annotation Term="SAP__common.Label" String="Object" />
+                <Annotation Term="SAP__common.QuickInfo" String="Key of Object to be Classified" />
+            </Annotations>
+            <Annotations Target="SAP__self.MaterialType/maktx">
+                <Annotation Term="SAP__common.Label" String="Material Description" />
+                <Annotation Term="SAP__common.Heading" String="Material description" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup4_oldType/text">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/MAKTX">
+                <Annotation Term="SAP__common.Label" String="Material Description" />
+                <Annotation Term="SAP__common.Heading" String="Material description" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/DESC3">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/DESC4">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/ERDAT">
+                <Annotation Term="SAP__common.Label" String="Created on" />
+                <Annotation Term="SAP__common.QuickInfo" String="Date on which the record was created" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/UPDAT">
+                <Annotation Term="SAP__common.Label" String="Changed On" />
+                <Annotation Term="SAP__common.Heading" String="Chngd On" />
+                <Annotation Term="SAP__common.QuickInfo" String="Date of Last Change" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/VALID_FROM">
+                <Annotation Term="SAP__common.Label" String="Valid from date" />
+                <Annotation Term="SAP__common.Heading" String="Vd frm dat" />
+                <Annotation Term="SAP__common.QuickInfo" String="Valid from Date" />
+            </Annotations>
+            <Annotations Target="SAP__self.RegprimeType/VALID_TO">
+                <Annotation Term="SAP__common.Label" String="Valid to date" />
+                <Annotation Term="SAP__common.Heading" String="Valid to" />
+                <Annotation Term="SAP__common.QuickInfo" String="Valid to Date" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3Type/text_pt">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3Type/text_en">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+            <Annotations Target="SAP__self.MatGroup3Type/text">
+                <Annotation Term="SAP__common.Label" String="Description" />
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

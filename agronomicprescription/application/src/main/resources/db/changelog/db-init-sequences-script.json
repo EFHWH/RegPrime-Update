@@ -1,0 +1,20 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "create sequence",
+                "author": "Maciej Dluzen",
+                "changes": [
+                    {
+                        "createSequence": {
+                            "dataType": "bigint",
+                            "incrementBy": 1,
+                            "sequenceName": "seq",
+                            "startValue": 1
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

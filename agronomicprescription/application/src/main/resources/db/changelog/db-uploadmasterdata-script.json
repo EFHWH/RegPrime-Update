@@ -1,0 +1,95 @@
+{
+    "databaseChangeLog": [
+        {
+            "changeSet": {
+                "id": "load mapping table data-2",
+                "author": "Maciej Dluzen",
+            "changes": [      
+                {
+                        "loadData": {
+                            "encoding": "UTF-8",
+                            "file": "db/mappingtable-masterdata.csv",
+                            "separator": ";",
+                            "tableName": "regprime_material_code_by_material_grp3_grp4",
+                            "usePreparedStatements": false,
+                            "columns": [
+                                {
+                                    "column": {
+                                        "header": "matnr",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "maktx",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "mvgr3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "desc3",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "mvgr4",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "desc4",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "erdat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "ernam",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "updat",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "updname",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_from",
+                                        "type": "STRING"
+                                    }
+                                },
+                                {
+                                    "column": {
+                                        "header": "valid_to",
+                                        "type": "STRING"
+                                    }
+                                }
+                            ]                            
+                        }
+                    }                   
+            ]                
+            } 
+        }       
+    ]
+}

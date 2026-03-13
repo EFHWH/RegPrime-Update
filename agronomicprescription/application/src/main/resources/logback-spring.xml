@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <variable name="LOGGING_LOGLEVEL_ROOT" value="${LOGGING_LOGLEVEL_ROOT:-ERROR}" />
+    <variable name="LOGGING_LOGLEVEL_BAYER" value="${LOGGING_LOGLEVEL_BAYER:-ERROR}" />
+    <variable name="LOGGING_LOGLEVEL_SAP" value="${LOGGING_LOGLEVEL_SAP:-ERROR}" />
+    <variable name="LOGGING_LOGLEVEL_SPRING" value="${LOGGING_LOGLEVEL_SPRING:-ERROR}" />
+
+    <springProfile name="!cloud">
+        <include resource="org/springframework/boot/logging/logback/base.xml"/>
+        <root level="INFO"/>
+        <logger name="org.springframework.web" level="INFO"/>
+    </springProfile>
+
+    <springProfile name="cloud">
+        <appender name="STDOUT-JSON" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder class="com.sap.hcp.cf.logback.encoder.JsonEncoder"/>
+        </appender>
+        <root level="${LOGGING_LOGLEVEL_ROOT}">
+            <appender-ref ref="STDOUT-JSON"/>
+        </root>
+        <logger name="com.bayer" level="${LOGGING_LOGLEVEL_BAYER}"/>
+        <logger name="com.sap" level="${LOGGING_LOGLEVEL_SAP}"/>
+        <logger name="org.springframework" level="${LOGGING_LOGLEVEL_SPRING}"/>
+    </springProfile>
+</configuration>

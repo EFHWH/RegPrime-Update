@@ -1,0 +1,27 @@
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=-1&limit=0&start=test&end=05-12-2023 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=-1&limit=-1&start=test&end=2021-05-01 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?start=test&end=date HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?start=2021-03-01&end=2021-05-01 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=100&limit=500&start=2021-03-01&end=2021-05-01 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=0&limit=1100&end=2021-05-01 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=30&limit=15&start=2022-05-01 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=30&limit=15 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=100 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?limit=1200 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=-1&limit=0 HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=1&limit=0  HTTP/1.1
+
+GET http://localhost:8080/api/rest/regulatory/materialCodeWithGrp3Grp4?offset=-1&limit=1  HTTP/1.1

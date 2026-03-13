@@ -1,0 +1,3 @@
+GET http://localhost:8080/api/odata/v2/agronomicPrescription/numberbyMaterials HTTP/1.1
+
+GET http://localhost:8080/api/odata/v2/agronomicPrescription/numberbyMaterials(3L) HTTP/1.1
